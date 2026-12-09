@@ -1,0 +1,627 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="Professional CSS Token Component Set with reusable UI components and light dark themes">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TokenStudio | CSS Design System</title>
+
+    <!-- CSS FILES -->
+    <link rel="stylesheet" href="css/tokens.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- RESPONSIVE HEADER -->
+    <header class="header">
+        <div class="container header__content">
+
+            <button
+                class="menu-toggle"
+                id="menu-toggle"
+                type="button"
+                aria-label="Open navigation menu"
+                aria-expanded="false"
+                aria-controls="main-navigation"
+            >
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <a href="#" class="logo">
+                Token<span>Studio</span>
+            </a>
+
+            <nav class="header__nav" id="main-navigation" aria-label="Main navigation">
+                <a href="#tokens">Tokens</a>
+                <a href="#typography">Typography</a>
+                <a href="#buttons">Buttons</a>
+                <a href="#cards">Cards</a>
+                <a href="#forms">Forms</a>
+            </nav>
+
+            <button
+                class="theme-toggle"
+                id="theme-toggle"
+                type="button"
+                aria-label="Switch theme"
+                title="Change theme"
+            >
+                <svg
+                    class="theme-icon"
+                    id="theme-icon"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    aria-hidden="true"
+                >
+                    <circle cx="12" cy="12" r="4"></circle>
+                    <path d="M12 2v2"></path>
+                    <path d="M12 20v2"></path>
+                    <path d="m4.93 4.93 1.42 1.42"></path>
+                    <path d="m17.65 17.65 1.42 1.42"></path>
+                    <path d="M2 12h2"></path>
+                    <path d="M20 12h2"></path>
+                    <path d="m6.35 17.65-1.42 1.42"></path>
+                    <path d="m19.07 4.93-1.42 1.42"></path>
+                </svg>
+            </button>
+
+        </div>
+    </header>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="container">
+
+        <!-- HERO SECTION -->
+        <section class="hero">
+
+            <p class="hero__label">
+                CSS DESIGN SYSTEM PLAYGROUND
+            </p>
+
+            <h1>
+                Build Better Interfaces With
+                <span>Design Tokens.</span>
+            </h1>
+
+            <p class="hero__description">
+                A scalable and reusable CSS component library built
+                with CSS Custom Properties, modern architecture
+                and responsive design.
+            </p>
+
+            <div class="hero__actions">
+                <a href="#buttons" class="button button--primary">
+                    Explore Components
+                </a>
+
+                <a href="#tokens" class="button button--outline">
+                    View Design Tokens
+                </a>
+            </div>
+
+        </section>
+
+
+        <!-- DESIGN TOKENS SECTION -->
+        <section class="section" id="tokens">
+
+            <div class="section__heading">
+                <p class="section__label">01 / FOUNDATION</p>
+                <h2>Design Tokens</h2>
+                <p>
+                    A consistent foundation for creating
+                    beautiful user interfaces.
+                </p>
+            </div>
+
+            <!-- COLOR TOKENS -->
+            <div class="token-box">
+
+                <h3>Color Palette</h3>
+
+                <p>Reusable colors defined through CSS variables. Select a token or drag the Canva-style color picker to customize.</p>
+
+                <div class="canva-picker" id="canva-picker">
+                    <div class="canva-picker__header">
+                        <div class="canva-picker__preview-wrap">
+                            <span class="canva-picker__circle" id="picker-preview-circle"></span>
+                            <div>
+                                <span class="canva-picker__token-label" id="picker-token-label">Primary (--color-primary)</span>
+                                <span class="canva-picker__hex" id="picker-hex-value">#4f46e5</span>
+                            </div>
+                        </div>
+                        <div class="canva-picker__controls">
+                            <select class="canva-picker__select" id="picker-token-select" aria-label="Select color token to customize">
+                                <option value="--color-primary">Primary</option>
+                                <option value="--color-secondary">Secondary</option>
+                                <option value="--color-success">Success</option>
+                                <option value="--color-danger">Danger</option>
+                            </select>
+                            <button type="button" class="button button--outline canva-picker__reset" id="picker-reset">Reset</button>
+                        </div>
+                    </div>
+
+                    <div class="canva-picker__sat-box" id="picker-sat-box" tabindex="0" role="slider" aria-label="Saturation and brightness">
+                        <div class="canva-picker__sat-white"></div>
+                        <div class="canva-picker__sat-black"></div>
+                        <span class="canva-picker__sat-handle" id="picker-sat-handle"></span>
+                    </div>
+
+                    <div class="canva-picker__hue-bar" id="picker-hue-bar" tabindex="0" role="slider" aria-label="Hue color line" aria-valuemin="0" aria-valuemax="360" aria-valuenow="243">
+                        <span class="canva-picker__hue-handle" id="picker-hue-handle"></span>
+                    </div>
+                </div>
+
+                <div id="color-palette" class="color-grid"></div>
+
+            </div>
+
+
+            <!-- SPACING TOKENS -->
+            <div class="token-info">
+
+                <div class="token-box">
+
+                    <h3>Spacing Tokens</h3>
+
+                    <div class="spacing-list">
+                        <div>Space 1 — 4px</div>
+                        <div>Space 2 — 8px</div>
+                        <div>Space 3 — 12px</div>
+                        <div>Space 4 — 16px</div>
+                        <div>Space 5 — 24px</div>
+                        <div>Space 6 — 32px</div>
+                        <div>Space 7 — 48px</div>
+                        <div>Space 8 — 64px</div>
+                    </div>
+
+                </div>
+
+
+                <!-- RADIUS TOKENS -->
+                <div class="token-box">
+
+                    <h3>Border Radius</h3>
+
+                    <div class="radius-list">
+
+                        <div class="radius-item">
+                            <span class="radius-preview radius-preview--small"></span>
+                            <p>Small — 4px</p>
+                        </div>
+
+                        <div class="radius-item">
+                            <span class="radius-preview radius-preview--medium"></span>
+                            <p>Medium — 8px</p>
+                        </div>
+
+                        <div class="radius-item">
+                            <span class="radius-preview radius-preview--large"></span>
+                            <p>Large — 16px</p>
+                        </div>
+
+                        <div class="radius-item">
+                            <span class="radius-preview radius-preview--full"></span>
+                            <p>Full — 999px</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- SHADOW TOKENS -->
+                <div class="token-box">
+
+                    <h3>Shadow Tokens</h3>
+
+                    <div class="shadow-list">
+
+                        <div class="shadow-preview shadow-preview--small">
+                            Small Shadow
+                        </div>
+
+                        <div class="shadow-preview shadow-preview--medium">
+                            Medium Shadow
+                        </div>
+
+                        <div class="shadow-preview shadow-preview--large">
+                            Large Shadow
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- TYPOGRAPHY SECTION -->
+        <section class="section" id="typography">
+
+            <div class="section__heading">
+                <p class="section__label">02 / FOUNDATION</p>
+                <h2>Typography System</h2>
+                <p>
+                    Scalable typography using reusable
+                    font-size and font-weight tokens.
+                </p>
+            </div>
+
+            <div class="token-box typography-demo">
+
+                <h1>Heading One</h1>
+                <h2>Heading Two</h2>
+                <h3>Heading Three</h3>
+
+                <p class="text-large">Large Text — 20px</p>
+                <p>Base Text — 16px</p>
+                <p class="text-small">Small Text — 14px</p>
+
+                <p class="typography-muted">
+                    Muted text for descriptions and secondary information.
+                </p>
+
+            </div>
+
+        </section>
+
+
+        <!-- BUTTON COMPONENTS -->
+        <section class="section" id="buttons">
+
+            <div class="section__heading">
+                <p class="section__label">03 / COMPONENTS</p>
+                <h2>Button Components</h2>
+                <p>
+                    Reusable button styles with different
+                    sizes, colors and states.
+                </p>
+            </div>
+
+
+            <div class="component-panel">
+
+                <button class="button button--primary button--small">
+                    Small Button
+                </button>
+
+                <button class="button button--primary button--medium">
+                    Medium Button
+                </button>
+
+                <button class="button button--primary button--large">
+                    Large Button
+                </button>
+
+                <button class="button button--secondary">
+                    Secondary
+                </button>
+
+                <button class="button button--outline">
+                    Outline
+                </button>
+
+                <button class="button button--primary" disabled>
+                    Disabled
+                </button>
+
+            </div>
+
+        </section>
+
+
+        <!-- CARD COMPONENTS -->
+        <section class="section" id="cards">
+
+            <div class="section__heading">
+                <p class="section__label">04 / COMPONENTS</p>
+                <h2>Card Components</h2>
+                <p>
+                    Flexible and reusable card layouts
+                    for different content types.
+                </p>
+            </div>
+
+
+            <div class="card-grid">
+
+                <!-- CARD 1 -->
+                <article class="card card--featured">
+
+                    <span class="card__badge">
+                        Featured
+                    </span>
+
+                    <div class="card__icon">✦</div>
+
+                    <h3 class="card__title">
+                        Design Tokens
+                    </h3>
+
+                    <p class="card__description">
+                        Manage colors, spacing, typography,
+                        radius and shadows from one central
+                        design system.
+                    </p>
+
+                    <a href="#tokens" class="card__link">
+                        Explore Tokens →
+                    </a>
+
+                </article>
+
+
+                <!-- CARD 2 -->
+                <article class="card">
+
+                    <div class="card__icon">◈</div>
+
+                    <h3 class="card__title">
+                        Reusable Components
+                    </h3>
+
+                    <p class="card__description">
+                        Create consistent buttons, cards
+                        and forms using scalable CSS
+                        architecture.
+                    </p>
+
+                    <a href="#buttons" class="card__link">
+                        Explore Components →
+                    </a>
+
+                </article>
+
+
+                <!-- CARD 3 -->
+                <article class="card card--elevated">
+
+                    <div class="card__icon">☼</div>
+
+                    <h3 class="card__title">
+                        Theme System
+                    </h3>
+
+                    <p class="card__description">
+                        Switch between light and dark
+                        themes using CSS custom properties.
+                    </p>
+
+                    <a href="#forms" class="card__link">
+                        Explore System →
+                    </a>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- FORM COMPONENTS -->
+        <section class="section" id="forms">
+
+            <div class="section__heading">
+                <p class="section__label">05 / COMPONENTS</p>
+                <h2>Form Components</h2>
+                <p>
+                    Accessible and reusable form elements
+                    with consistent styling.
+                </p>
+            </div>
+
+
+            <form class="form" id="demo-form">
+
+                <div class="form__group">
+
+                    <label for="name">
+                        Full Name
+                    </label>
+
+                    <input
+                        class="form__input"
+                        type="text"
+                        id="name"
+                        name="name"
+                        placeholder="Enter your full name"
+                        autocomplete="name"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form__group">
+
+                    <label for="email">
+                        Email Address
+                    </label>
+
+                    <input
+                        class="form__input"
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="Enter your email"
+                        autocomplete="email"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form__group">
+
+                    <label for="password">
+                        Password
+                    </label>
+
+                    <input
+                        class="form__input"
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        minlength="6"
+                        autocomplete="new-password"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form__group">
+
+                    <label for="category">
+                        Select Category
+                    </label>
+
+                    <select
+                        class="form__input"
+                        id="category"
+                        name="category"
+                        required
+                    >
+
+                        <option value="">
+                            Choose a category
+                        </option>
+
+                        <option value="design">
+                            UI Design
+                        </option>
+
+                        <option value="development">
+                            Web Development
+                        </option>
+
+                        <option value="marketing">
+                            Digital Marketing
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form__group">
+
+                    <label for="message">
+                        Your Message
+                    </label>
+
+                    <textarea
+                        class="form__input"
+                        id="message"
+                        name="message"
+                        rows="4"
+                        placeholder="Write your message..."
+                    ></textarea>
+
+                </div>
+
+
+                <label class="form__checkbox">
+
+                    <input
+                        type="checkbox"
+                        name="terms"
+                        required
+                    >
+
+                    <span>
+                        I agree to the terms and conditions.
+                    </span>
+
+                </label>
+
+
+                <button
+                    class="button button--primary button--large"
+                    type="submit"
+                >
+                    Submit Form
+                </button>
+
+
+                <p
+                    id="form-status"
+                    class="form__status"
+                    aria-live="polite"
+                ></p>
+
+            </form>
+
+        </section>
+
+
+        <!-- FINAL SUMMARY -->
+        <section class="section">
+
+            <div class="section__heading">
+                <p class="section__label">06 / PROJECT SUMMARY</p>
+                <h2>Built For Consistency</h2>
+                <p>
+                    Our CSS design system makes interfaces
+                    easier to maintain, scale and customize.
+                </p>
+            </div>
+
+            <div class="token-info">
+
+                <div class="token-box">
+                    <h3>5</h3>
+                    <p>Design Token Categories</p>
+                </div>
+
+                <div class="token-box">
+                    <h3>3</h3>
+                    <p>Core UI Components</p>
+                </div>
+
+                <div class="token-box">
+                    <h3>2</h3>
+                    <p>Color Themes</p>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <p>
+            © 2026 TokenStudio.
+            Built with HTML, CSS and JavaScript.
+        </p>
+
+        <p>
+            CSS Token Component Set | Project by Ameer Qasim
+        </p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="js/script.js"></script>
+
+</body>
+</html>
